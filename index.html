@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#182b2a">
+    <meta name="description" content="Une Oreille Qui Sauve — un espace d'écoute, de parole et de bienveillance.">
+    <title>Une Oreille Qui Sauve — Tu peux en parler</title>
+    <style>
+         :root {
+            --ink: #182b2a;
+            --muted: #657572;
+            --cream: #fbf8f1;
+            --paper: #fffdf8;
+            --green: #315e53;
+            --mint: #dcebe3;
+            --coral: #e58d75;
+            --line: #e8e5dc;
+            --shadow: 0 18px 50px rgba(31, 55, 48, .10)
+        }
+        
+        * {
+            box-sizing: border-box
+        }
+        
+        html {
+            scroll-behavior: smooth
+        }
+        
+        body {
+            margin: 0;
+            background: var(--cream);
+            color: var(--ink);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.6
+        }
+        
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+        
+        button,
+        input,
+        textarea,
+        select {
+            font: inherit
+        }
+        
+        .wrap {
+            width: min(1120px, calc(100% - 40px));
+            margin: auto
+        }
+        
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(251, 248, 241, .92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(232, 229, 220, .8)
+        }
+        
+        .nav {
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-weight: 800;
+            letter-spacing: -.04em
+        }
+        
+        .logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 15px;
+            background: var(--green);
+            color: white;
+            display: grid;
+            place-items: center;
+            font-size: 22px
+        }
+        
+        .brand small {
+            display: block;
+            font-size: 10px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-weight: 700
+        }
+        
+        .links {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+            font-size: 14px;
+            font-weight: 650
+        }
+        
+        .links a:hover {
+            color: var(--green)
+        }
+        
+        .nav-cta,
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 0;
+            border-radius: 999px;
+            background: var(--green);
+            color: white;
+            padding: 13px 21px;
+            font-weight: 750;
+            cursor: pointer;
+            transition: .2s
+        }
+        
+        .nav-cta:hover,
+        .btn:hover {
+            background: #24483f;
+            transform: translateY(-1px)
+        }
+        
+        .menu {
+            display: none;
+            background: none;
+            border: 0;
+            font-size: 25px;
+            color: var(--ink)
+        }
+        
+        .hero {
+            padding: 76px 0 64px;
+            overflow: hidden
+        }
+        
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 54px;
+            align-items: center
+        }
+        
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--green);
+            background: var(--mint);
+            border-radius: 999px;
+            padding: 7px 13px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: .07em;
+            text-transform: uppercase
+        }
+        
+        .eyebrow span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #6a9b7c
+        }
+        
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(43px, 6vw, 72px);
+            line-height: 1.03;
+            letter-spacing: -.055em;
+            margin: 22px 0 20px;
+            font-weight: 500
+        }
+        
+        .hero h1 em {
+            color: var(--green);
+            font-weight: 500
+        }
+        
+        .lead {
+            font-size: 18px;
+            color: #586864;
+            max-width: 550px
+        }
+        
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 29px
+        }
+        
+        .btn.secondary {
+            background: transparent;
+            color: var(--green);
+            border: 1px solid #b8c9c0
+        }
+        
+        .micro {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 17px
+        }
+        
+        .visual {
+            position: relative;
+            min-height: 440px;
+            border-radius: 36px;
+            background: linear-gradient(145deg, #dcebe3, #f0e8d9);
+            display: grid;
+            place-items: center;
+            overflow: hidden
+        }
+        
+        .sun {
+            position: absolute;
+            width: 270px;
+            height: 270px;
+            border-radius: 50%;
+            background: #f5c5a9;
+            top: 35px;
+            right: 25px;
+            opacity: .85
+        }
+        
+        .visual-card {
+            position: relative;
+            z-index: 1;
+            width: min(78%, 360px);
+            padding: 30px;
+            border-radius: 26px;
+            background: rgba(255, 253, 248, .88);
+            box-shadow: var(--shadow);
+            transform: rotate(-3deg)
+        }
+        
+        .visual-card .quote {
+            font: 26px/1.35 Georgia, serif;
+            margin: 17px 0
+        }
+        
+        .visual-card .signature {
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 700
+        }
+        
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: #315e53;
+            color: white;
+            display: grid;
+            place-items: center;
+            box-shadow: var(--shadow)
+        }
+        
+        .bubble.one {
+            width: 65px;
+            height: 65px;
+            left: 8%;
+            top: 17%;
+            font-size: 27px
+        }
+        
+        .bubble.two {
+            width: 54px;
+            height: 54px;
+            right: 8%;
+            bottom: 16%;
+            background: #e58d75;
+            font-size: 23px
+        }
+        
+        .leaf {
+            position: absolute;
+            left: 11%;
+            bottom: 8%;
+            font-size: 70px;
+            opacity: .55;
+            transform: rotate(-25deg)
+        }
+        
+        section {
+            padding: 70px 0
+        }
+        
+        .section-head {
+            max-width: 650px;
+            margin-bottom: 34px
+        }
+        
+        .kicker {
+            font-size: 12px;
+            color: var(--green);
+            font-weight: 800;
+            letter-spacing: .12em;
+            text-transform: uppercase
+        }
+        
+        .section-head h2 {
+            font: 500 clamp(32px, 4vw, 48px)/1.12 Georgia, serif;
+            letter-spacing: -.04em;
+            margin: 12px 0
+        }
+        
+        .section-head p {
+            color: var(--muted);
+            margin: 0
+        }
+        
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px
+        }
+        
+        .card {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 25px
+        }
+        
+        .icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 15px;
+            background: var(--mint);
+            display: grid;
+            place-items: center;
+            font-size: 22px
+        }
+        
+        .card h3 {
+            margin: 17px 0 7px;
+            font-size: 18px
+        }
+        
+        .card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px
+        }
+        
+        .how {
+            background: #eef3ed
+        }
+        
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px
+        }
+        
+        .step {
+            padding: 24px 0;
+            border-top: 1px solid #cbd9d0
+        }
+        
+        .num {
+            font: italic 32px Georgia;
+            color: #8aa99a
+        }
+        
+        .step h3 {
+            margin: 8px 0
+        }
+        
+        .step p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px
+        }
+        
+        .confess {
+            background: var(--green);
+            color: white
+        }
+        
+        .confess .section-head p,
+        .confess .kicker {
+            color: #d1e3d8
+        }
+        
+        .formbox {
+            max-width: 760px;
+            background: var(--paper);
+            color: var(--ink);
+            border-radius: 25px;
+            padding: clamp(22px, 4vw, 38px);
+            box-shadow: var(--shadow)
+        }
+        
+        .formgrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px
+        }
+        
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px
+        }
+        
+        .field.full {
+            grid-column: 1/-1
+        }
+        
+        .field label {
+            font-size: 13px;
+            font-weight: 750
+        }
+        
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            border: 1px solid #dcded6;
+            background: #fff;
+            border-radius: 12px;
+            padding: 13px 14px;
+            color: var(--ink);
+            outline: none
+        }
+        
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px #dcebe3
+        }
+        
+        .field textarea {
+            min-height: 145px;
+            resize: vertical
+        }
+        
+        .check {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 12px;
+            color: var(--muted);
+            margin: 17px 0
+        }
+        
+        .check input {
+            margin-top: 4px
+        }
+        
+        .notice {
+            background: #fff2e9;
+            border: 1px solid #f0d4c4;
+            color: #704a3d;
+            padding: 13px 15px;
+            border-radius: 13px;
+            font-size: 12px;
+            margin: 17px 0
+        }
+        
+        .formbox .btn {
+            width: 100%
+        }
+        
+        .success {
+            display: none;
+            margin-top: 14px;
+            padding: 13px;
+            border-radius: 12px;
+            background: var(--mint);
+            color: var(--green);
+            font-weight: 700;
+            font-size: 14px
+        }
+        
+        .testimonials {
+            background: var(--cream)
+        }
+        
+        .quote-card {
+            background: #f2e9dc;
+            border-radius: 24px;
+            padding: 28px;
+            font: 22px/1.4 Georgia, serif
+        }
+        
+        .quote-card small {
+            display: block;
+            font: 700 12px system-ui;
+            color: var(--muted);
+            margin-top: 18px
+        }
+        
+        .resource {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--line)
+        }
+        
+        .resource strong {
+            display: block
+        }
+        
+        .resource p {
+            margin: 4px 0 0;
+            color: var(--muted);
+            font-size: 14px
+        }
+        
+        footer {
+            background: #182b2a;
+            color: #e9f0eb;
+            padding: 48px 0 25px
+        }
+        
+        .footgrid {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 35px
+        }
+        
+        .footgrid p {
+            color: #b8c8c0;
+            max-width: 450px;
+            font-size: 14px
+        }
+        
+        .footlinks {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 13px
+        }
+        
+        .copyright {
+            border-top: 1px solid #3c5149;
+            margin-top: 35px;
+            padding-top: 18px;
+            color: #aebdb5;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap
+        }
+        
+        @media(max-width:800px) {
+            .links {
+                display: none;
+                position: absolute;
+                top: 76px;
+                left: 0;
+                right: 0;
+                background: var(--cream);
+                padding: 20px;
+                flex-direction: column;
+                align-items: stretch;
+                border-bottom: 1px solid var(--line)
+            }
+            .links.open {
+                display: flex
+            }
+            .links .nav-cta {
+                text-align: center
+            }
+            .menu {
+                display: block
+            }
+            .hero {
+                padding: 48px 0
+            }
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 35px
+            }
+            .visual {
+                min-height: 340px
+            }
+            .cards,
+            .steps {
+                grid-template-columns: 1fr
+            }
+            .cards {
+                gap: 12px
+            }
+            .formgrid {
+                grid-template-columns: 1fr
+            }
+            .field.full {
+                grid-column: auto
+            }
+            .footgrid {
+                grid-template-columns: 1fr
+            }
+            section {
+                padding: 55px 0
+            }
+        }
+        
+        @media(max-width:430px) {
+            .wrap {
+                width: min(100% - 28px, 1120px)
+            }
+            .hero h1 {
+                font-size: 46px
+            }
+            .lead {
+                font-size: 16px
+            }
+            .visual {
+                min-height: 300px;
+                border-radius: 25px
+            }
+            .visual-card {
+                padding: 23px
+            }
+            .visual-card .quote {
+                font-size: 22px
+            }
+            .actions .btn {
+                width: 100%
+            }
+            .nav {
+                height: 68px
+            }
+            .links {
+                top: 68px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="wrap nav">
+            <a class="brand" href="#accueil"><span class="logo">♡</span><span>Une Oreille Qui Sauve<small>Écoute ·
+                        Respect · Bienveillance</small></span></a>
+            <nav class="links" id="navlinks"><a href="#apropos">Notre mission</a><a href="#fonctionnement">Comment ça
+                    marche</a><a href="#ressources">Ressources</a><a class="nav-cta" href="#confier">Se confier</a>
+            </nav>
+            <button class="menu" id="menu" aria-label="Ouvrir le menu">☰</button>
+        </div>
+    </header>
+    <main>
+        <section class="hero" id="accueil">
+            <div class="wrap hero-grid">
+                <div>
+                    <div class="eyebrow"><span></span> Un espace sans jugement</div>
+                    <h1>Tu n'as pas à tout garder <em>pour toi.</em></h1>
+                    <p class="lead">Parfois, parler est déjà un premier pas. Dépose tes mots, partage ce que tu traverses et trouve une écoute bienveillante, sans avoir à dévoiler ton identité.</p>
+                    <div class="actions"><a class="btn" href="#confier">✉️ &nbsp; Je souhaite me confier</a><a class="btn secondary" href="#apropos">Découvrir notre mission</a></div>
+                    <p class="micro">🤍 Ici, chaque parole mérite du respect.</p>
+                </div>
+                <div class="visual" aria-label="Illustration symbolique d'un espace d'écoute">
+                    <div class="sun"></div>
+                    <div class="bubble one">♡</div>
+                    <div class="visual-card">
+                        <div style="font-size:28px;color:#315e53">“</div>
+                        <p class="quote">Tu n'as pas besoin de trouver les bons mots. Commence simplement par être toi.
+                        </p>
+                        <div class="signature">UNE OREILLE QUI SAUVE</div>
+                    </div>
+                    <div class="bubble two">✦</div>
+                    <div class="leaf">☘</div>
+                </div>
+            </div>
+        </section>
+        <section id="apropos">
+            <div class="wrap">
+                <div class="section-head">
+                    <div class="kicker">Notre mission</div>
+                    <h2>Un endroit où tu peux déposer ce qui pèse.</h2>
+                    <p>Une Oreille Qui Sauve veut encourager la parole, briser l'isolement et faciliter l'accès à une aide adaptée. Nous croyons qu'écouter avec respect peut aider une personne à faire un premier pas.
+                    </p>
+                </div>
+                <div class="cards">
+                    <article class="card">
+                        <div class="icon">🫂</div>
+                        <h3>Une écoute bienveillante</h3>
+                        <p>Un espace pour exprimer tes émotions et raconter ce que tu n'oses pas toujours partager autour de toi.</p>
+                    </article>
+                    <article class="card">
+                        <div class="icon">🔒</div>
+                        <h3>La discrétion avant tout</h3>
+                        <p>Tu peux utiliser un pseudonyme. Nous ne te demandons pas de publier ton nom ou tes coordonnées dans ton témoignage.</p>
+                    </article>
+                    <article class="card">
+                        <div class="icon">🌱</div>
+                        <h3>Un pas vers le mieux-être</h3>
+                        <p>Des ressources et des pistes d'orientation pour t'encourager à chercher le soutien adapté à ta situation.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section class="how" id="fonctionnement">
+            <div class="wrap">
+                <div class="section-head">
+                    <div class="kicker">Comment ça marche</div>
+                    <h2>À ton rythme. Avec tes mots.</h2>
+                    <p>Tu décides de ce que tu souhaites partager. Il n'est pas nécessaire de tout raconter d'un seul coup.
+                    </p>
+                </div>
+                <div class="steps">
+                    <article class="step">
+                        <div class="num">01</div>
+                        <h3>Écris ce que tu ressens</h3>
+                        <p>Choisis un pseudo et raconte librement ce que tu traverses. Évite les informations qui pourraient t'identifier.</p>
+                    </article>
+                    <article class="step">
+                        <div class="num">02</div>
+                        <h3>Ta demande est examinée</h3>
+                        <p>Une personne habilitée peut lire ton message selon les modalités de fonctionnement de la plateforme.
+                        </p>
+                    </article>
+                    <article class="step">
+                        <div class="num">03</div>
+                        <h3>Tu es orienté si besoin</h3>
+                        <p>Si ta situation le nécessite, nous t'encourageons à contacter un professionnel ou un service adapté.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section class="confess" id="confier">
+            <div class="wrap">
+                <div class="section-head">
+                    <div class="kicker">Ton espace de parole</div>
+                    <h2>Tu peux commencer ici.</h2>
+                    <p>Prends ton temps. Tu n'as pas besoin de trouver une formulation parfaite.</p>
+                </div>
+                <div class="formbox">
+                    <form id="confession" action="/api/send" method="POST">
+                        <!-- Champ piège pour les robots, ne pas enlever -->
+                        <input type="text" name="ne_pas_remplir" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        <div class="formgrid">
+                            <div class="field"><label for="pseudo">Un pseudonyme (facultatif)</label><input id="pseudo" name="pseudo" maxlength="40" placeholder="Ex. : Cœur courageux"></div>
+                            <div class="field"><label for="theme">Ce qui te préoccupe</label><select id="theme" name="theme">
+                                    <option>Je préfère ne pas préciser</option>
+                                    <option>Famille</option>
+                                    <option>Couple et relations</option>
+                                    <option>Études et travail</option>
+                                    <option>Solitude et isolement</option>
+                                    <option>Stress et anxiété</option>
+                                    <option>Estime de soi</option>
+                                    <option>Autre difficulté</option>
+                                </select></div>
+                            <div class="field full"><label for="email">Ton email (facultatif, seulement si tu veux une réponse)</label><input type="email" id="email" name="email" maxlength="254" autocomplete="email" placeholder="Ex. : prenom@exemple.com"></div>
+                            <div class="field full"><label for="message">Ce que tu aimerais partager</label><textarea id="message" name="message" required minlength="10" maxlength="10000" placeholder="Écris librement ce que tu as sur le cœur…"></textarea></div>
+                        </div>
+                        <div class="notice"><strong>À savoir :</strong> ton message sera transmis à l’adresse de réception de la plateforme par l’intermédiaire d’un service tiers de traitement de formulaires. Évite de communiquer des informations très sensibles ou permettant
+                            de t’identifier. En cas de danger immédiat, contacte les services d’urgence locaux ou rends-toi dans un centre de santé.</div>
+                        <label class="check"><input type="checkbox" id="consent" name="consentement" value="accepté"
+                                required><span>J’accepte que les informations saisies soient transmises à Une Oreille
+                                Qui Sauve afin de recevoir une réponse ou une orientation.</span></label>
+                        <button class="btn" type="submit">Envoyer mon message</button>
+                        <div class="success" id="succes" role="status"></div>
+                        <div class="notice" id="erreur" role="alert" hidden></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <section class="testimonials">
+            <div class="wrap">
+                <div class="section-head">
+                    <div class="kicker">Un mot à retenir</div>
+                    <h2>Tu n'es pas obligé de tout porter seul.</h2>
+                </div>
+                <div class="quote-card">« Parfois, il ne faut pas immédiatement une solution. Il faut d'abord quelqu'un qui accepte de t'écouter. »<small>UNE OREILLE QUI SAUVE · NOTRE ESPRIT</small></div>
+            </div>
+        </section>
+        <section id="ressources">
+            <div class="wrap">
+                <div class="section-head">
+                    <div class="kicker">Prendre soin de soi</div>
+                    <h2>Demander de l'aide est une force.</h2>
+                    <p>Quelques rappels essentiels, même lorsque les mots sont difficiles à trouver.</p>
+                </div>
+                <div class="resource">
+                    <div class="icon">💬</div>
+                    <div><strong>Parle à une personne de confiance</strong>
+                        <p>Un proche, un membre de ta famille ou une personne qui sait t'écouter sans te rabaisser.</p>
+                    </div>
+                </div>
+                <div class="resource">
+                    <div class="icon">🩺</div>
+                    <div><strong>Un professionnel peut t'accompagner</strong>
+                        <p>Un psychologue, un médecin ou un service de santé mentale peut t'aider à comprendre ce que tu traverses.
+                        </p>
+                    </div>
+                </div>
+                <div class="resource">
+                    <div class="icon">🆘</div>
+                    <div><strong>Si tu es en danger immédiat</strong>
+                        <p>Ne reste pas seul. Contacte les services d'urgence locaux ou rends-toi au centre de santé le plus proche. Si tu risques de te faire du mal, éloigne les moyens dangereux et préviens immédiatement une personne de confiance.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap">
+            <div class="footgrid">
+                <div><a class="brand" href="#accueil"><span class="logo">♡</span><span>Une Oreille Qui Sauve<small
+                                style="color:#b8c8c0">Écoute · Respect · Bienveillance</small></span></a>
+                    <p>Un espace pour libérer la parole, rompre l'isolement et encourager chacun à trouver le soutien dont il a besoin.</p>
+                </div>
+                <div><strong>Explorer</strong>
+                    <div class="footlinks" style="margin-top:15px"><a href="#apropos">Notre mission</a><a href="#fonctionnement">Fonctionnement</a><a href="#confier">Se confier</a><a href="#ressources">Ressources</a></div>
+                </div>
+            </div>
+            <div class="copyright"><span>© 2026 Une Oreille Qui Sauve. Tous droits réservés.</span><span>Un projet
+                    d’écoute et de sensibilisation — Douala · Garoua, Cameroun.</span></div>
+        </div>
+    </footer>
+    <script>
+        const menu = document.getElementById('menu'),
+            links = document.getElementById('navlinks');
+        menu.addEventListener('click', () => links.classList.toggle('open'));
+        links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+        const form = document.getElementById('confession'),
+            bouton = form.querySelector('button[type="submit"]'),
+            succes = document.getElementById('succes'),
+            erreur = document.getElementById('erreur');
+        form.addEventListener('submit', async e => {
+            e.preventDefault();
+            const data = Object.fromEntries(new FormData(form));
+            bouton.disabled = true;
+            bouton.textContent = 'Envoi en cours…';
+            succes.style.display = 'none';
+            erreur.hidden = true;
+            try {
+                const res = await fetch('/api/send', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+                if (!res.ok) throw new Error();
+                form.reset();
+                succes.textContent = 'Ton message est bien envoyé. Merci de ta confiance. Si tu es en danger, n’attends pas une réponse : contacte tout de suite les services d’urgence ou une personne de confiance.';
+                succes.style.display = 'block';
+            } catch {
+                erreur.textContent = 'Ton message n’a pas pu partir, mais ton texte est toujours là. Vérifie ta connexion et réessaie. Si tu es en danger, contacte tout de suite les services d’urgence ou une personne de confiance.';
+                erreur.hidden = false;
+            } finally {
+                bouton.disabled = false;
+                bouton.textContent = 'Envoyer mon message';
+            }
+        });
+    </script>
+</body>
+
+</html>

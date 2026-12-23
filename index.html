@@ -484,6 +484,71 @@
             font-size: 14px
         }
         
+        .success.show {
+            display: block;
+            text-align: center;
+            padding: 26px 20px;
+            animation: apparait .4s ease-out
+        }
+        
+        .success svg {
+            display: block;
+            width: 76px;
+            height: 76px;
+            margin: 0 auto 14px
+        }
+        
+        .success circle,
+        .success path {
+            fill: none;
+            stroke: var(--green);
+            stroke-width: 4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 1;
+            stroke-dashoffset: 0
+        }
+        
+        .success.show circle {
+            animation: trace .6s ease-out backwards
+        }
+        
+        .success.show path {
+            animation: trace .35s .55s ease-out backwards
+        }
+        
+        .success strong {
+            display: block;
+            font-size: 18px;
+            margin-bottom: 6px
+        }
+        
+        .success p {
+            margin: 0;
+            font-weight: 500
+        }
+        
+        @keyframes trace {
+            from {
+                stroke-dashoffset: 1
+            }
+        }
+        
+        @keyframes apparait {
+            from {
+                opacity: 0;
+                transform: translateY(10px)
+            }
+        }
+        
+        @media(prefers-reduced-motion:reduce) {
+            .success.show,
+            .success.show circle,
+            .success.show path {
+                animation: none
+            }
+        }
+        
         .testimonials {
             background: var(--cream)
         }
@@ -760,13 +825,17 @@
                             <div class="field full"><label for="email">Ton email (facultatif, seulement si tu veux une réponse)</label><input type="email" id="email" name="email" maxlength="254" autocomplete="email" placeholder="Ex. : prenom@exemple.com"></div>
                             <div class="field full"><label for="message">Ce que tu aimerais partager</label><textarea id="message" name="message" required minlength="10" maxlength="10000" placeholder="Écris librement ce que tu as sur le cœur…"></textarea></div>
                         </div>
-                        <div class="notice"><strong>À savoir :</strong> ton message sera transmis à l’adresse de réception de la plateforme par l’intermédiaire d’un service tiers de traitement de formulaires. Évite de communiquer des informations très sensibles ou permettant
-                            de t’identifier. En cas de danger immédiat, contacte les services d’urgence locaux ou rends-toi dans un centre de santé.</div>
                         <label class="check"><input type="checkbox" id="consent" name="consentement" value="accepté"
                                 required><span>J’accepte que les informations saisies soient transmises à Une Oreille
                                 Qui Sauve afin de recevoir une réponse ou une orientation.</span></label>
                         <button class="btn" type="submit">Envoyer mon message</button>
-                        <div class="success" id="succes" role="status"></div>
+                        <div role="status">
+                            <div class="success" id="succes">
+                                <svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="34" pathLength="1"/><path d="M23 39l10 10 20-21" pathLength="1"/></svg>
+                                <strong>Ton message est bien envoyé</strong>
+                                <p>Merci de ta confiance. Si tu es en danger, n’attends pas une réponse : contacte tout de suite les services d’urgence ou une personne de confiance.</p>
+                            </div>
+                        </div>
                         <div class="notice" id="erreur" role="alert" hidden></div>
                     </form>
                 </div>
@@ -840,7 +909,7 @@
             const data = Object.fromEntries(new FormData(form));
             bouton.disabled = true;
             bouton.textContent = 'Envoi en cours…';
-            succes.style.display = 'none';
+            succes.classList.remove('show');
             erreur.hidden = true;
             try {
                 const res = await fetch('/api/send', {
@@ -850,12 +919,14 @@
                     },
                     body: JSON.stringify(data)
                 });
-                if (!res.ok) throw new Error();
+                if (!res.ok) throw new Error('code ' + res.status);
                 form.reset();
-                succes.textContent = 'Ton message est bien envoyé. Merci de ta confiance. Si tu es en danger, n’attends pas une réponse : contacte tout de suite les services d’urgence ou une personne de confiance.';
-                succes.style.display = 'block';
-            } catch {
-                erreur.textContent = 'Ton message n’a pas pu partir, mais ton texte est toujours là. Vérifie ta connexion et réessaie. Si tu es en danger, contacte tout de suite les services d’urgence ou une personne de confiance.';
+                succes.classList.add('show');
+                succes.scrollIntoView({
+                    block: 'nearest'
+                });
+            } catch (err) {
+                erreur.textContent = 'Ton message n’a pas pu partir, mais ton texte est toujours là. Vérifie ta connexion et réessaie. Si tu es en danger, contacte tout de suite les services d’urgence ou une personne de confiance. (' + (err.message.startsWith('code') ? err.message : 'réseau') + ')';
                 erreur.hidden = false;
             } finally {
                 bouton.disabled = false;
